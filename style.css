@@ -1,0 +1,414 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: #101820;
+    color: #f5f5f5;
+}
+
+header {
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #101820;
+    border-bottom: 2px solid #b87333;
+}
+
+.logo {
+    color: #d99a5b;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #d99a5b;
+}
+
+.hero {
+    position: relative;
+    min-height: 520px;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 2px solid #b87333;
+}
+
+.backgrounds {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+.bg.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 12, 18, 0.65);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.profile-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 55px;
+    padding: 50px 20px;
+    text-align: left;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+
+.avatar {
+    width: 250px;
+    height: 250px;
+    border: 4px solid #d99a5b;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    order: 2;
+    box-shadow: 0 0 25px rgba(217, 154, 91, 0.3);
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Profile introduction */
+
+.intro {
+    order: 1;
+    max-width: 570px;
+}
+
+.profile-description {
+    margin-top: 18px;
+    max-width: 540px;
+    color: #e1e1e1;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.intro .small {
+    color: #d99a5b;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.intro h1 {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 1px solid #d99a5b;
+    color: #ffffff;
+    border-radius: 5px;
+}
+
+/* ---------- CAROUSEL ARROWS ---------- */
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 45px;
+    height: 55px;
+    border: 1px solid #d99a5b;
+    border-radius: 5px;
+    background: rgba(16, 24, 32, 0.8);
+    color: #ffffff;
+    font-size: 35px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.arrow:hover {
+    background: #d99a5b;
+    color: #101820;
+}
+
+.prev {
+    left: 25px;
+}
+
+.next {
+    right: 25px;
+}
+
+/* ---------- NAVIGATION DOTS ---------- */
+
+.dots {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    gap: 12px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border: none;
+    border-radius: 50%;
+    background: #ffffff;
+    opacity: 0.5;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dot.active {
+    opacity: 1;
+    background: #d99a5b;
+    transform: scale(1.25);
+}
+
+/* ---------- SKILLS SECTION ---------- */
+
+.skills-section {
+    padding: 60px 10%;
+    background: #17232d;
+}
+
+.title {
+    font-family: 'Chakra Petch', sans-serif;
+    color: #d99a5b;
+    margin-bottom: 25px;
+}
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.skill {
+    padding: 20px;
+    background: #202f3b;
+    border: 1px solid rgba(217, 154, 91, 0.3);
+    border-radius: 8px;
+}
+
+.skill-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.skill-top span:last-child {
+    color: #d99a5b;
+}
+
+.bar {
+    width: 100%;
+    height: 10px;
+    background: #101820;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bar i {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: #d99a5b;
+    border-radius: 10px;
+    transition: width 1.2s ease;
+}
+
+/* ---------- CONTACT SECTION ---------- */
+
+.contact {
+    padding: 60px 10%;
+    background: #101820;
+}
+
+.contact p {
+    color: #cccccc;
+    margin-bottom: 25px;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 11px 20px;
+    border: 1px solid #d99a5b;
+    border-radius: 5px;
+    color: #d99a5b;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover,
+.btn.fill {
+    background: #d99a5b;
+    color: #101820;
+}
+
+/* ---------- FOOTER ---------- */
+
+footer {
+    padding: 20px;
+    text-align: center;
+    background: #17232d;
+    color: #cccccc;
+    border-top: 1px solid #b87333;
+}
+
+/* ---------- MOBILE RESPONSIVE ---------- */
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 20px;
+    }
+
+    .hero {
+        min-height: 500px;
+    }
+
+    .profile-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .avatar {
+        order: 1;
+        width: 190px;
+        height: 190px;
+    }
+
+    .intro {
+        order: 2;
+    }
+
+    .profile-description {
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 14px;
+    }
+
+    .avatar {
+        width: 150px;
+        height: 150px;
+    }
+
+    .intro h1 {
+        font-size: 30px;
+    }
+
+    .arrow {
+        width: 35px;
+        height: 45px;
+        font-size: 28px;
+    }
+
+    .prev {
+        left: 10px;
+    }
+
+    .next {
+        right: 10px;
+    }
+
+    .skills {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-section,
+    .contact {
+        padding: 40px 6%;
+    }
+}
+
+
+/* ---------- PROJECT SECTION (new; original styles above remain) ---------- */
+.projects-section { padding: 60px 10%; background: #17232d; }
+.projects-intro { color: #cccccc; margin-bottom: 22px; }
+.project-form { display: grid; gap: 14px; margin-bottom: 30px; }
+.project-form input[type="text"], .project-form textarea { width: 100%; padding: 13px; color: #f5f5f5; background: #202f3b; border: 1px solid rgba(217,154,91,.4); border-radius: 6px; font: inherit; }
+.project-form input[type="file"] { color: #ddd; }
+.project-upload-label { color: #d99a5b; }
+.project-form button { justify-self: start; cursor: pointer; font: inherit; }
+.project-carousel { position: relative; min-height: 330px; display: flex; align-items: center; justify-content: center; background: #202f3b; border: 1px solid rgba(217,154,91,.3); border-radius: 10px; padding: 25px 65px; }
+.project-display { width: 100%; max-width: 800px; text-align: center; }
+.project-card img { display: block; width: 100%; max-height: 360px; object-fit: contain; background: #101820; border-radius: 8px; margin-bottom: 18px; }
+.project-card h4 { font-family: 'Chakra Petch', sans-serif; color: #d99a5b; font-size: 1.3rem; margin-bottom: 10px; }
+.project-card p { color: #eee; line-height: 1.6; white-space: pre-wrap; }
+.project-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 40px; height: 50px; border: 1px solid #d99a5b; border-radius: 5px; background: #101820; color: #fff; font-size: 30px; cursor: pointer; }
+.project-arrow:hover { background: #d99a5b; color: #101820; }
+.project-prev { left: 15px; } .project-next { right: 15px; }
+.project-dots { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+.project-dot { width: 11px; height: 11px; border: 0; border-radius: 50%; background: #fff; opacity: .45; cursor: pointer; }
+.project-dot.active { opacity: 1; background: #d99a5b; }
+.project-empty { color: #bbb; padding: 30px; }
+@media (max-width:700px) { .projects-section { padding: 40px 6%; } .project-carousel { padding: 20px 50px; min-height: 280px; } .project-arrow { width: 32px; height: 42px; } .project-prev { left: 8px; } .project-next { right: 8px; } }
