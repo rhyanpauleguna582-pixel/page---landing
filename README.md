@@ -1,4 +1,4 @@
-# Rhyan Paul Eguna - Personal Portfolio
+# Rhyan Paul A. Eguna - Personal Portfolio
 
 A responsive personal portfolio website for Rhyan Paul Eguna, a BS Computer Science student. The site presents a profile, programming skills, project showcase, and contact options in a dark, technology-themed design.
 
