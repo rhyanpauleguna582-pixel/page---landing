@@ -8,13 +8,11 @@ let currentSlide = 0;
 
 backgrounds.forEach((background, index) => {
     const dot = document.createElement("button");
-
     dot.classList.add("dot");
 
     if (index === 0) {
         dot.classList.add("active");
     }
-
     dot.setAttribute("aria-label", "Show image " + (index + 1));
 
     dot.addEventListener("click", () => {
@@ -23,7 +21,6 @@ backgrounds.forEach((background, index) => {
 
     dotsContainer.appendChild(dot);
 });
-
 const dots = dotsContainer.querySelectorAll(".dot");
 
 function showSlide(index) {
@@ -35,9 +32,7 @@ function showSlide(index) {
     dots.forEach((dot) => {
         dot.classList.remove("active");
     });
-
     currentSlide = index;
-
     backgrounds[currentSlide].classList.add("active");
     dots[currentSlide].classList.add("active");
 }
@@ -120,7 +115,6 @@ function showProject(index) {
         projectDotsContainer.appendChild(dot);
     });
 }
-
 projectForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const file = projectImageInput.files[0];
@@ -137,6 +131,5 @@ projectForm.addEventListener("submit", (event) => {
     };
     reader.readAsDataURL(file);
 });
-
 projectNext.addEventListener("click", () => showProject(currentProject + 1));
 projectPrev.addEventListener("click", () => showProject(currentProject - 1));
